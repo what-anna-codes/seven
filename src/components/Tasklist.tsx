@@ -3,20 +3,30 @@
 import { CreateTaskDocument, GetDayTasksDocument } from "@/generated/graphql";
 import { useMutation, useQuery } from "@apollo/client/react/compiled";
 import { Form, Formik, Field } from "formik";
+import { DateTime } from "luxon";
+import { useEffect } from "react";
 
-export default function Tasklist() {
-  const {data, loading, error} = useQuery(GetDayTasksDocument, {
+export default function Tasklist({day}: {day: DateTime}) {
+  const {data, loading, error, refetch} = useQuery(GetDayTasksDocument, {
         fetchPolicy: 'cache-and-network',
         variables: {
-          deadline: "2026-05-07",
+          deadline: day.toISODate(),
           userEmail: process.env.NEXT_PUBLIC_DEFAULT_EMAIL || ""
       }
   });
+
+  useEffect(() => {
+    refetch({
+          deadline: day.toISODate(),
+          userEmail: process.env.NEXT_PUBLIC_DEFAULT_EMAIL || ""
+      });
+  }, [day]);
+
   const [createTask] = useMutation(CreateTaskDocument, {
       refetchQueries: [{
           query: GetDayTasksDocument,
           variables: {
-              deadline: "2026-05-07",
+              deadline: day.toISODate(),
               userEmail: process.env.NEXT_PUBLIC_DEFAULT_EMAIL || ""
           }
       }, 'GetDayTasks'],
@@ -29,7 +39,7 @@ export default function Tasklist() {
       <Formik
         initialValues={{
           name: "",
-          deadline: "2026-05-07",
+          deadline: day.toISODate(),
         }}
         onSubmit={(values) => createTask({variables: { data: {
           name: values.name,
