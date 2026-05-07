@@ -1,0 +1,5 @@
+query GetDayTasks($deadline: Date!, $userEmail: String!) {
+  tasks(where: { deadline: $deadline, googleUser: { email: $userEmail } }) {
+    ...DayTask
+  }
+}
