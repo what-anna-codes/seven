@@ -14,7 +14,6 @@ const [day, setDay] = useState<DateTime>(DateTime.now());
      <div>
       <main>
         <DateBar day={day} setDay={setDay} />
-        <h1>Zadania</h1>
         <Tasklist day={day} />
       </main>
     </div>

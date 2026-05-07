@@ -1,10 +1,11 @@
 "use client";
 
-import { CreateTaskDocument, GetDayTasksDocument } from "@/generated/graphql";
+import {useState, useEffect } from "react";
 import { useMutation, useQuery } from "@apollo/client/react/compiled";
+import {DragDropProvider} from '@dnd-kit/react';
 import { Form, Formik, Field } from "formik";
 import { DateTime } from "luxon";
-import { useEffect } from "react";
+import { CreateTaskDocument, DayTaskFragment, GetDayTasksDocument } from "@/generated/graphql";
 import Task from "./Task/Task";
 
 export default function Tasklist({day}: {day: DateTime}) {
@@ -15,6 +16,9 @@ export default function Tasklist({day}: {day: DateTime}) {
       userEmail: process.env.NEXT_PUBLIC_DEFAULT_EMAIL || ""
     }
   });
+  const [sourceMove, setSourceMove] = useState({id: "", from: 0, to: 0})
+    const [isDropped, setIsDropped] = useState(false);
+
 
   useEffect(() => {
     refetch({
@@ -35,6 +39,8 @@ export default function Tasklist({day}: {day: DateTime}) {
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
+  const highestRank = data?.tasks.reduce((highest, current) =>
+            current.daylistRank > highest.daylistRank ? current : highest);
 
   return (
     <div>
@@ -44,15 +50,16 @@ export default function Tasklist({day}: {day: DateTime}) {
           deadline: day.toISODate(),
           shortNotes: "",
         }}
-        onSubmit={(values) => createTask({variables: { data: {
-          name: values.name,
-          deadline: values.deadline,
+        onSubmit={({name, deadline, shortNotes}) => createTask({variables: { data: {
+          name,
+          deadline,
           project: {connect: {id: "cmctxh0v49uu407ui1oju5meu"}},
           googleUser: {connect: {email: process.env.NEXT_PUBLIC_DEFAULT_EMAIL}},
           isCompleted: false,
-          daylistRank: 7,
-          shortNotes: values.shortNotes,
-      }}})}>
+          daylistRank: data?.tasks.reduce((highest, current) =>
+            current.daylistRank > highest.daylistRank ? current : highest),
+          shortNotes,
+        }}})}>
         {props => (
           <Form>
             <Field
@@ -63,7 +70,14 @@ export default function Tasklist({day}: {day: DateTime}) {
           </Form>
         )}
       </Formik>
-      {data?.tasks.map(task => <Task key={task.id} task={task} />)}
+      <DragDropProvider onDragEnd={({operation}: {operation}) => {
+        const { source: {id, index, initialIndex}, target } = operation || {source: {}};
+        if (!source) return;
+        setSourceMove({id, from: initialIndex, to: index});
+      }}>
+        {data?.tasks.map((task: DayTaskFragment, index: number) =>
+          <Task sourceMove={sourceMove} key={task.id} task={task} index={index} />)}
+      </DragDropProvider>
     </div>
   );
 }

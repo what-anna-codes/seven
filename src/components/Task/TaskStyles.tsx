@@ -6,13 +6,19 @@ export const TaskStyled = styled(Form)`
     display: flex;
     flex-direction: column;
     margin: 1rem;
+    position: relative;
+`
+
+export const Completer = styled.button`
+  position: absolute;
+  right: 0;
+  bottom: 20;
 `
 
 export const TaskNameStyled = styled(Field)`
     height: 48px;
     padding: .2rem .4rem;
     font-size: 1.4rem;
-
 `
 
 export const TaskShortNotesWrapper = styled(motion.div)`

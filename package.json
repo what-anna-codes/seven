@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@apollo/client": "^4.1.9",
+    "@dnd-kit/helpers": "^0.4.0",
     "@dnd-kit/react": "^0.4.0",
     "@next/env": "^16.2.5",
     "formik": "^2.4.9",
