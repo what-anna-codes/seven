@@ -6,10 +6,10 @@ fragment DayTask on Task {
     daylistRank
     project {
         id
-        # title
-        # lifegoal {
-        #   colour
-        # }
+        title
+        lifegoal {
+          colour
+        }
     },
     # projectRank
     # checklistEntries

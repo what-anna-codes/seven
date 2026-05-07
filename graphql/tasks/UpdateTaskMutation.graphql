@@ -1,0 +1,24 @@
+mutation UpdateTask(
+  $id: ID!
+  $name: String!
+  $deadline: Date!
+  $daylistRank: Int
+  # $checklistEntries: [String!]
+  $project: ID!
+  $shortNotes: String
+) {
+  updateTask(
+    where: { id: $id }
+    data: {
+      name: $name
+      deadline: $deadline
+      daylistRank: $daylistRank
+      # checklistEntries: $checklistEntries
+      project: { connect: { id: $project } }
+      shortNotes: $shortNotes
+    }
+  ) {
+    ...DayTask
+    __typename
+  }
+}
