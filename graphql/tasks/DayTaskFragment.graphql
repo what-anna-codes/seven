@@ -1,17 +1,17 @@
 fragment DayTask on Task {
+  __typename
+  id
+  name
+  isCompleted
+  deadline
+  daylistRank
+  shortNotes
+  project {
     id
-    name
-    isCompleted
-    deadline
-    daylistRank
-    project {
-        id
-        title
-        lifegoal {
-          colour
-        }
-    },
-    # projectRank
-    # checklistEntries
-    shortNotes
+    title
+    lifegoal {
+      id
+      colour
+    }
+  }
 }

@@ -1,0 +1,6 @@
+mutation DeleteTask($id: ID!) {
+  deleted: deleteTask(where: { id: $id }) {
+    id
+    __typename
+  }
+}

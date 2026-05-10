@@ -1,0 +1,10 @@
+query GetProjects {
+  projects (first: 30) {
+    id
+    title
+    lifegoal {
+      id
+      colour
+    }
+  }
+}

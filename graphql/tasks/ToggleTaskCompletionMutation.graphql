@@ -1,7 +1,7 @@
 mutation ToggleTaskCompletion($id: ID!, $isCompleted: Boolean!) {
   updateTask(where: { id: $id }, data: { isCompleted: $isCompleted }) {
+    __typename
     id
-    name
     isCompleted
   }
 }
