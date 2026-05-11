@@ -3,7 +3,10 @@ fragment DayTask on Task {
   id
   name
   isCompleted
+  completedOn
   deadline
+  bonuses
+  points
   daylistRank
   shortNotes
   project {

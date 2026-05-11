@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 import {
   DayTaskFragment,
   DeleteTaskDocument,
-  GetDayTasksDocument,
   GetProjectsDocument,
   ToggleTaskCompletionDocument,
   UpdateTaskDocument,
+  BonusEnum,
 } from "@/generated/graphql";
 import { useQuery, useMutation } from "@apollo/client/react/compiled";
 import { Formik } from "formik";
@@ -24,6 +24,7 @@ import {
 import { useSortable } from "@dnd-kit/react/sortable";
 import { CustomIcon } from "@/components/shared/CustomIcon/CustomIcon";
 import { DateTime } from "luxon";
+import { COLOURS_DATA } from "@/utils/colours";
 
 interface SourceMove {
   id: string;
@@ -35,7 +36,9 @@ export default function Task({
   task,
   index,
   sourceMove,
+  day,
 }: {
+  day: DateTime;
   sourceMove: SourceMove;
   task: DayTaskFragment;
   index: number;
@@ -47,16 +50,18 @@ export default function Task({
     isCompleted,
     project: taskProject,
     shortNotes,
-  } = task || {deadline: " ", name: " "};
+  } = task || {};
   const { data } = useQuery(GetProjectsDocument);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isExpanded, setExpanded] = useState(false);
   const [currentIndex, setCurrentIndex] = useState<number>();
   const [updateTask] = useMutation(UpdateTaskDocument);
   const [toggleCompletion] = useMutation(ToggleTaskCompletionDocument);
   const [isDisappearing, setDisappearing] = useState(false);
   const [deleteTask] = useMutation(DeleteTaskDocument);
   const { ref } = useSortable({ id, index });
-
+  const colour = taskProject?.lifegoal?.colour
+    ? COLOURS_DATA.find((c) => c.name === taskProject.lifegoal?.colour)?.hex
+    : "gray";
   useEffect(() => {
     index && index !== currentIndex && setCurrentIndex(index);
   }, [index]);
@@ -71,17 +76,31 @@ export default function Task({
           deadline,
           projectId: taskProject?.id ?? "",
         },
+        onCompleted: () => setCurrentIndex(sourceMove.to),
       });
   }, [sourceMove]);
   if (!id || !name || !deadline) return null;
 
+  const slotBonus =
+    typeof currentIndex === "number" &&
+    (currentIndex === 0 ? 12 : currentIndex < 4 ? 4 : 1);
+  const slotBonusName =
+    slotBonus === 12
+      ? "dailyTop"
+      : slotBonus === 4
+        ? "dailyHighlight"
+        : "regular";
+
   return (
-    <TaskWrapper active={!isDisappearing} id={`task_wrapper_${id}`} ref={ref}>
+    <TaskWrapper
+      $active={(!isDisappearing).toString()}
+      id={`task_wrapper_${id}`}
+      ref={ref}>
       <Formik
         initialValues={{
-          name,
-          shortNotes,
-          projectId: taskProject?.id || "",
+          name: name,
+          shortNotes: shortNotes ?? "",
+          projectId: taskProject?.id ?? "",
         }}
         enableReinitialize={true}
         onSubmit={({ name, shortNotes, projectId }, actions) => {
@@ -92,8 +111,8 @@ export default function Task({
               name,
               shortNotes,
               deadline,
-              projectId: projectId || taskProject?.id || "",
-              daylistRank: index || 9,
+              projectId: projectId ?? taskProject?.id ?? "",
+              daylistRank: index || task.daylistRank,
             },
             onCompleted: () => actions.setSubmitting(false),
           });
@@ -101,51 +120,30 @@ export default function Task({
         {({ values: v, dirty, handleChange, handleSubmit }) => (
           <TaskStyled id={`task_styled_${id}`}>
             <div style={{ display: "flex", gap: ".5rem" }}>
-              <span>{index}. </span>
               <TaskNameStyled
                 name="name"
                 placeholder="Enter name"
                 value={v.name}
-                completed={isCompleted}
-                colour={taskProject?.lifegoal?.colour || "white"}
+                completed={isCompleted || task.completedOn ? "true" : "false"}
+                colour={colour ?? "#fff"}
               />
+              <ToggleDetailsButton
+                type="button"
+                onClick={() => setExpanded(!isExpanded)}
+                whileTap={{ y: 1 }}>
+                {isExpanded ? "Hide" : "Show more"}
+              </ToggleDetailsButton>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                {" "}
+                {task?.points ?? 0}
+              </div>
             </div>
-            <TaskOptionsBar>
-              <CustomIcon
-                path="/icons/postpone-one-day.png"
-                type="button"
-                onClick={() =>
-                  updateTask({
-                    variables: {
-                      id,
-                      // @ts-ignore
-                      deadline: DateTime.fromISO(deadline)
-                        .plus({ days: 1 })
-                        .toISODate(),
-                      projectId: taskProject?.id || "",
-                      name: name || "",
-                    },
-                    onCompleted: () => setDisappearing(true),
-                  })
-                }
-                size={28}
-                key={`${id}_task_postponeOneDay_wrapper`}
-              />
-              <CustomIcon
-                path="/icons/delete.png"
-                type="button"
-                onClick={() =>
-                  deleteTask({
-                    variables: { id },
-                    onCompleted: () => setDisappearing(true),
-                  })
-                }
-                size={32}
-                key={`${id}_task_delete_wrapper`}
-              />
-            </TaskOptionsBar>
+
             <TaskShortNotesWrapper
-              animate={{ height: isVisible ? 200 : 0 }}
+              animate={{
+                height: isExpanded ? 200 : 0,
+                opacity: isExpanded ? 1 : 0,
+              }}
               id={`${id}_shortNotes_wrapper`}
               key="task_shortNotes_wrapper">
               <TaskShortNotesStyled
@@ -160,39 +158,69 @@ export default function Task({
                 <ProjectSelect
                   onChange={handleChange}
                   name="projectId"
-                  id="projectId">
+                  defaultValue={taskProject?.id || ""}>
                   {data.projects.map((p) => (
                     <option
-                      style={{ color: p.lifegoal?.colour ?? "gray" }}
+                      style={{ color: colour ?? "#ffffffaab" }}
                       value={p.id}
-                      selected={p.id === taskProject?.id}
-                      key={p.id}>
+                      key={`project_select_option_${p.id}`}>
                       {p.title}
                     </option>
                   ))}
                 </ProjectSelect>
               )}
+              <TaskOptionsBar>
+                <CustomIcon
+                  path="/icons/postpone-one-day.png"
+                  type="button"
+                  onClick={() =>
+                    updateTask({
+                      variables: {
+                        id,
+                        // @ts-ignore
+                        deadline: DateTime.fromISO(deadline)
+                          .plus({ days: 1 })
+                          .toISODate(),
+                        projectId: taskProject?.id || "",
+                        name: name || "",
+                      },
+                      onCompleted: () => setDisappearing(true),
+                    })
+                  }
+                  size={28}
+                  key={`task_postponeOneDay_${id}`}
+                />
+                <CustomIcon
+                  path="/icons/delete.png"
+                  type="button"
+                  onClick={() =>
+                    deleteTask({
+                      variables: { id },
+                      onCompleted: () => setDisappearing(true),
+                    })
+                  }
+                  size={32}
+                  key={`task_deleter_${id}`}
+                />
+              </TaskOptionsBar>
               <Completer
+                key={`task_completer_${id}`}
                 type="button"
                 disabled={isCompleted}
                 onDoubleClick={() =>
                   toggleCompletion({
-                    variables: { id, isCompleted: true },
+                    variables: {
+                      id,
+                      completedOn: day.toISODate(),
+                      points: slotBonus || 0,
+                      bonuses: [slotBonusName] as BonusEnum[],
+                    },
                   })
                 }>
-                <CustomIcon
-                  path="/icons/kitty-celebration.png"
-                  size={82}
-                  key="task_complete_wrapper"
-                />
+                <CustomIcon path="/icons/kitty-celebration.png" size={82} />
               </Completer>
             </TaskShortNotesWrapper>
-            <ToggleDetailsButton
-              type="button"
-              onClick={() => setIsVisible(!isVisible)}
-              whileTap={{ y: 1 }}>
-              {isVisible ? "Hide details" : "Show details"}
-            </ToggleDetailsButton>
+
             {dirty && (
               <button onSubmit={(e: any) => handleSubmit(e)} type="submit">
                 Update Task

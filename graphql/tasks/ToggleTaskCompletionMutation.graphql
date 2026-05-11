@@ -1,7 +1,10 @@
-mutation ToggleTaskCompletion($id: ID!, $isCompleted: Boolean!) {
-  updateTask(where: { id: $id }, data: { isCompleted: $isCompleted }) {
+mutation ToggleTaskCompletion($id: ID!, $completedOn: Date!, $points: Int!, $bonuses: [BonusEnum!]) {
+  updateTask(where: { id: $id }, data: { completedOn: $completedOn, points: $points, bonuses: $bonuses }) {
     __typename
     id
     isCompleted
+    completedOn
+    points
+    bonuses
   }
 }
