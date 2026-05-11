@@ -1,14 +1,25 @@
 import styled from "styled-components";
 
-export const DateBarStyles = styled.div`
-  width: 100%;
-  height: 5rem;
-  padding: 1rem .5rem;
+export const DateBarStyled = styled.div`
+  color: #2b2b2c;
   display: flex;
-  gap: 2rem;
-  justify-content: center;
-  font-size: 2.6rem;
-  font-weight: 300;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.5rem auto 0;
+  border-radius: 1.5rem;
+  z-index: 10;
+  font-size: 1.7rem;
+  width: 100%;
   letter-spacing: 0.04rem;
+
+  & span {
+    font-family: "Geist Mono";
+    text-align: center;
+  }
+
+  @media screen and (min-width: 332px) {
+    padding: 0;
+    max-width: 300px;
+  }
 `;
 

@@ -6,7 +6,7 @@ export const ButtonStyled = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.5rem;
+  font-size: 1.2;
   font-weight: 300;
   letter-spacing: 0.04rem;
   transition: 500;

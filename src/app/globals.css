@@ -1,6 +1,13 @@
 :root {
-  --background: #ffffff;
+  --background: #fffff;
   --foreground: #171717;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
 }
 
 html {
@@ -25,8 +32,10 @@ body {
 }
 
 main {
-  max-width: 600px;
   margin: 0 auto;
+  width: 100vw;
+  max-width: 600px;
+  background-color: #d6d6d636;
 }
 
 * {
@@ -42,4 +51,8 @@ a {
 
 button {
   cursor: pointer;
+  background: #fafafa;
+  color: #4c4a4a;
+  border: none;
+  transition: all 0.4s;
 }

@@ -5,6 +5,7 @@ export const IconStyled = styled.button`
   &:hover {
     filter: saturate(150%);
   }
+  background-color: transparent;
   cursor: pointer;
   align-items: center;
   justify-content: center;
