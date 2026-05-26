@@ -1,0 +1,9 @@
+query GetLifegoals ($userEmail: String!) {
+  lifegoals(where: {googleUser: {email: $userEmail}}) {
+    id
+    colour
+    projects {
+      id
+    }
+  }
+}

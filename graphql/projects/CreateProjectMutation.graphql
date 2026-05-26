@@ -1,0 +1,12 @@
+mutation CreateProject($data: ProjectCreateInput!) {
+  createProject(data: $data) {
+    title
+    id
+    rank
+    description
+    lifegoal {
+      id
+      colour
+    }
+  }
+}

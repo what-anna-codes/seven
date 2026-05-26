@@ -2,6 +2,14 @@ query GetProjects {
   projects (first: 30) {
     id
     title
+    description
+    rank
+    tasks {
+      id
+      isCompleted
+      completedOn
+      name
+    }
     lifegoal {
       id
       colour
