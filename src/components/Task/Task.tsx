@@ -7,9 +7,9 @@ import {
   ToggleTaskCompletionDocument,
   UpdateTaskDocument,
   BonusEnum,
-} from "@/generated/graphql";
+} from "@/components/generated/graphql";
 import { useQuery, useMutation } from "@apollo/client/react/compiled";
-import { Formik } from "formik";
+import { Field, Formik } from "formik";
 import {
   Completer,
   ProjectSelect,
@@ -25,6 +25,7 @@ import { useSortable } from "@dnd-kit/react/sortable";
 import { CustomIcon } from "@/components/shared/CustomIcon/CustomIcon";
 import { DateTime } from "luxon";
 import { COLOURS_DATA } from "@/utils/colours";
+import { priorityToPoints } from "../modules/points/pointsUtils";
 
 interface SourceMove {
   id: string;
@@ -50,6 +51,7 @@ export default function Task({
     isCompleted,
     project: taskProject,
     shortNotes,
+    priority,
   } = task || {};
   const { data } = useQuery(GetProjectsDocument);
   const [isExpanded, setExpanded] = useState(false);
@@ -67,7 +69,7 @@ export default function Task({
   }, [index]);
 
   useEffect(() => {
-    sourceMove.id === id &&
+    sourceMove && sourceMove?.id === id &&
       updateTask({
         variables: {
           id,
@@ -98,12 +100,14 @@ export default function Task({
       ref={ref}>
       <Formik
         initialValues={{
+          priority: priority || "D",
           name: name,
           shortNotes: shortNotes ?? "",
           projectId: taskProject?.id ?? "",
+          deadline: deadline
         }}
         enableReinitialize={true}
-        onSubmit={({ name, shortNotes, projectId }, actions) => {
+        onSubmit={({ name, priority = "D", deadline, shortNotes, projectId }, actions) => {
           actions.setSubmitting(true);
           updateTask({
             variables: {
@@ -111,6 +115,7 @@ export default function Task({
               name,
               shortNotes,
               deadline,
+              priority,
               projectId: projectId ?? taskProject?.id ?? "",
               daylistRank: index || task.daylistRank,
             },
@@ -135,6 +140,7 @@ export default function Task({
               </ToggleDetailsButton>
               <div style={{ display: "flex", alignItems: "center" }}>
                 {" "}
+
                 {task?.points ?? 0}
               </div>
             </div>
@@ -154,6 +160,8 @@ export default function Task({
                 placeholder="Enter short notes">
                 {v.shortNotes}
               </TaskShortNotesStyled>
+
+<Field name='deadline' style={{width: '150px', height: '30px'}} type='date' value={v.deadline} />
               {data?.projects && (
                 <ProjectSelect
                   onChange={handleChange}
@@ -170,6 +178,13 @@ export default function Task({
                 </ProjectSelect>
               )}
               <TaskOptionsBar>
+                <select onChange={handleChange} name="priority"  defaultValue={priority || ""}>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                                    <option value="C">C</option>
+                  <option value="D">D</option>
+
+                </select>
                 <CustomIcon
                   path="/icons/postpone-one-day.png"
                   type="button"
@@ -212,7 +227,7 @@ export default function Task({
                     variables: {
                       id,
                       completedOn: day.toISODate(),
-                      points: slotBonus || 0,
+                      points: priorityToPoints[v.priority ?? "D"] || 0,
                       bonuses: [slotBonusName] as BonusEnum[],
                     },
                   })

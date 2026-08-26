@@ -18,7 +18,7 @@ import {
   GetLifegoalsDocument,
   GetProjectsDocument,
   UpdateProjectDocument,
-} from "@/generated/graphql";
+} from "@/components/generated/graphql";
 import {
   ProjectDescriptionStyled,
   ProjectFormStyled,
@@ -27,6 +27,10 @@ import {
 } from "./ProjectFormStyles";
 
 import { SelectedProject } from "../ProjectTypes";
+import ReactMarkdown from "react-markdown";
+import { ProjectTitle } from "../ProjectCard/ProjectCardStyled";
+import { useState } from "react";
+import Button from "@/components/shared/Button/Button";
 
 export default function ProjectForm({
   selectedProject,
@@ -56,6 +60,7 @@ export default function ProjectForm({
       "GetLifegoals",
     ],
   });
+  const [descriptionComponent, setDescriptionComponent] = useState("div");
 
   const [deleteProject] = useMutation(DeleteProjectDocument, {
     refetchQueries: [
@@ -103,7 +108,7 @@ export default function ProjectForm({
   };
 
   return (
-    <ProjectFormWrapper>
+    <ProjectFormWrapper onBlur={() => setDescriptionComponent("div")}>
       <Formik
         enableReinitialize
         initialValues={{
@@ -111,23 +116,29 @@ export default function ProjectForm({
           title: selectedProject.title || "",
           description: selectedProject.description || "",
         }}
-      // @ts-ignore
+        // @ts-ignore
         onSubmit={submit}>
-        {({ values, handleChange }) => (
+        {({ values, handleChange, handleSubmit }) => (
           <ProjectFormStyled>
-            <ProjectNameStyled
-              colour={selectedProject.colour}
+            <ProjectTitle
               onChange={handleChange}
               name="title"
               value={values.title}
             />
             <ProjectDescriptionStyled
-              component="textarea"
+              // onBlur={() => setDescriptionTag('div')}
+              component={descriptionComponent}
               name="description"
+              onClick={() => setDescriptionComponent("textarea")}
               onChange={handleChange}>
-              {values.description}
+              <ReactMarkdown>{values.description}</ReactMarkdown>
             </ProjectDescriptionStyled>
-            <button type="submit">{isCreating ? "create" : "edit"}</button>
+            <Button
+              style={{ width: "90%" }}
+              type="submit"
+              label={isCreating ? "create" : "edit"}
+              onClick={handleSubmit}
+            />
           </ProjectFormStyled>
         )}
       </Formik>

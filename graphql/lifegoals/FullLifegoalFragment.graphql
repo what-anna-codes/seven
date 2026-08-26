@@ -1,0 +1,15 @@
+fragment FullLifegoal on Lifegoal {
+    id
+    name
+    description
+    colour
+    isActive
+    projects (orderBy: rank_ASC) {
+      title
+      id
+      rank
+      # tasks {
+      #   ...DayTask
+      # }
+    }
+}

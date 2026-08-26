@@ -7,6 +7,7 @@ fragment DayTask on Task {
   deadline
   bonuses
   points
+  priority
   daylistRank
   shortNotes
   project {

@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { Form, Field } from "formik";
 import { TaskWrapper } from "../Task/TaskStyles";
 
-export const CreateTaskFormWrapper = styled(TaskWrapper)<{ $active: string }>`
+export const CreateTaskFormWrapper = styled(TaskWrapper)<{ $active?: string }>`
   padding: ${({ $active }) => ($active === "true" ? 0 : "1rem")};
   overflow: hidden;
   transition: all 0.6s;
@@ -23,12 +23,12 @@ export const CreateTaskFormStyled = styled(Form)`
 
 export const NewTaskNameStyled = styled(Field)<{
   colour: string;
-  completed: boolean;
+  completed: string;
 }>`
   width: 100%;
   height: 36px;
   padding: 0.2rem 0.4rem;
   font-size: 1.4rem;
   background-color: ${({ colour, completed }) =>
-    completed ? colour : "white"};
+    completed === 'true' ? colour : "white"};
 `;

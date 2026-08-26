@@ -1,0 +1,8 @@
+mutation UpdateLifeGoal($id: ID!, $description: String, $name: String!) {
+  updateLifegoal(where: { id: $id }, data: { description: $description, name: $name }) {
+    description
+    id
+    name
+    colour
+  }
+}

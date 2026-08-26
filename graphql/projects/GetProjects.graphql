@@ -4,11 +4,15 @@ query GetProjects {
     title
     description
     rank
-    tasks {
+    tasks (first: 20) {
       id
       isCompleted
       completedOn
       name
+      priority
+      points
+      deadline
+      shortNotes
     }
     lifegoal {
       id

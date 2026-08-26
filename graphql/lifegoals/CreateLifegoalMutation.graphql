@@ -1,0 +1,13 @@
+mutation CreateLifeGoal($data: LifegoalCreateInput!) {
+  createLifegoal(data: $data) {
+    name
+    isActive
+    colour
+    projects (orderBy: rank_ASC) {
+      id
+      title
+      rank
+    }
+    id
+  }
+}

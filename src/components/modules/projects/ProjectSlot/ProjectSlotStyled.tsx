@@ -1,9 +1,16 @@
 import styled from "styled-components";
 
 export const StyledProjectSlot = styled.div`
-    width: 80px;
-    border: 1px solid black;
-    border-radius: 4px;
+    width: 100px;
+  overflow: hidden;
+    border-radius: 1px;
     aspect-ratio: 1 / 1;
     height: auto;
+    cursor: pointer;
+    &:hover {
+       filter: brightness(86%);
+    }
+    &:active {
+filter: brightness(76%);
+    }
 `

@@ -9,7 +9,7 @@ import {
   CreateTaskDocument,
   DayTaskFragment,
   GetDayTasksDocument,
-} from "@/generated/graphql";
+} from "@/components/generated/graphql";
 import Task from "./Task/Task";
 import CreateTaskForm from "./CreateTaskForm/CreateTaskForm";
 
@@ -30,34 +30,17 @@ export default function Tasklist({ day }: { day: DateTime }) {
     });
   }, [day]);
 
-  const [createTask] = useMutation(CreateTaskDocument, {
-    refetchQueries: [
-      {
-        query: GetDayTasksDocument,
-        variables: {
-          deadline: day.toISODate(),
-          userEmail: process.env.NEXT_PUBLIC_DEFAULT_EMAIL || "",
-        },
-      },
-      "GetDayTasks",
-    ],
-  });
 
-  const highestRank =
-    [1, 2, 3, 4, 5, 6, 7, 8, 9].find((el) =>
-      data?.tasks.every((task: DayTaskFragment) => task.daylistRank !== el),
-    ) ?? 9;
+  // const highestRank =
+  //   [1, 2, 3, 4, 5, 6, 7, 8, 9].find((el) =>
+  //     data?.tasks.every((task: DayTaskFragment) => task.daylistRank !== el),
+  //   ) ?? 9;
 
-  if (loading) return <p>Loading...</p>;
+  // if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
 
   return (
     <div>
-      <CreateTaskForm
-        key={`create_task_form_${day.toISODate()}`}
-        day={day}
-        index={highestRank}
-      />
       <div
         style={{
           display: "flex",

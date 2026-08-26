@@ -5,6 +5,8 @@ mutation UpdateTask(
   $daylistRank: Int
   $projectId: ID!
   $shortNotes: String
+  $priority: PriorityEnum
+
 ) {
   updateTask(
     where: { id: $id },
@@ -13,7 +15,8 @@ mutation UpdateTask(
       deadline: $deadline,
       daylistRank: $daylistRank,
       project: { connect: { id: $projectId } },
-      shortNotes: $shortNotes
+      shortNotes: $shortNotes,
+      priority: $priority
     }
   ) {
     ...DayTask

@@ -3,10 +3,17 @@
 import { useMutation } from "@apollo/client/react/compiled";
 import { Formik } from "formik";
 import { DateTime } from "luxon";
-import { CreateTaskDocument, GetDayTasksDocument } from "@/generated/graphql";
+import { CreateTaskDocument, GetDayTasksDocument } from "@/components/generated/graphql";
 import { CreateTaskFormStyled, CreateTaskFormWrapper, NewTaskNameStyled } from "./CreateTaskFormStyled";
 
-export default function CreateTaskForm({day, index}: {day: DateTime, index: number}) {
+export enum PriorityEnum {
+  A = 'A',
+  B = 'B',
+  C = 'C',
+  D = 'D'
+}
+
+export default function CreateTaskForm({day, index = 0}: {day: DateTime, index?: number}) {
   const [createTask] = useMutation(CreateTaskDocument, {
     refetchQueries: [{
       query: GetDayTasksDocument,
@@ -17,17 +24,21 @@ export default function CreateTaskForm({day, index}: {day: DateTime, index: numb
     }, 'GetDayTasks']
   });
 
+
   return (
-    <CreateTaskFormWrapper $active={(index > 0).toString()}>
+    <CreateTaskFormWrapper key={`create_task_form_${day.toISODate()}`}>
       <Formik
         initialValues={{
           name: "",
+          priority: "D",
           deadline: day.toISODate(),
           shortNotes: "",
         }}
-        onSubmit={({name, deadline, shortNotes}) => createTask({variables: { data: {
+        onSubmit={({name, priority, deadline, shortNotes}) => createTask({variables: { data: {
           name,
           deadline,
+          //@ts-ignore
+          priority,
           project: {connect: {id: "cmoxmhst4vclf06uprrhfmzu2"}},
           googleUser: {connect: {email: process.env.NEXT_PUBLIC_DEFAULT_EMAIL}},
           isCompleted: false,
@@ -41,7 +52,7 @@ export default function CreateTaskForm({day, index}: {day: DateTime, index: numb
               name="name"
               placeholder="Enter name"
               colour="#c9c8cf"
-              completed={false}
+              completed={"false"}
               value={props.values.name} />
           </CreateTaskFormStyled>
         )}

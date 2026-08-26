@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="100"
+   height="100.00002"
+   viewBox="0 0 26.458333 26.458339"
+   version="1.1"
+   id="svg4463"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   sodipodi:docname="rysunek-1.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview4465"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="px"
+     showgrid="false"
+     units="px"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:zoom="0.71446409"
+     inkscape:cx="391.20231"
+     inkscape:cy="286.92835"
+     inkscape:window-width="1559"
+     inkscape:window-height="1020"
+     inkscape:window-x="591"
+     inkscape:window-y="233"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs4460" />
+  <g
+     inkscape:label="Warstwa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-0.843153,-5.28704)">
+    <path
+       id="path3837-5"
+       style="opacity:0.940928;fill:#ca6677;fill-opacity:0.995385;fill-rule:evenodd;stroke:none;stroke-width:0.535961;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0"
+       d="M 0.843153,5.28704 V 14.934 c 2.339837,-0.0897 4.219856,2.48745 3.406623,4.68845 -0.439545,1.45038 -1.895394,2.49828 -3.406623,2.47649 v 9.64644 h 9.646957 c -0.08969,-2.33971 2.487349,-4.21993 4.688274,-3.40652 1.450219,0.43967 2.497932,1.89542 2.476148,3.40652 h 9.646954 v -9.64644 c -2.339959,0.0897 -4.219997,-2.48771 -3.406524,-4.68874 0.439642,-1.45025 1.895403,-2.49799 3.406524,-2.4762 V 5.28704 h -9.646954 c 0.09006,2.33994 -2.487242,4.22059 -4.688373,3.407 C 11.515812,8.2543 10.468095,6.79828 10.49011,5.28704 Z m 21.46888,10.26658"
+       inkscape:export-filename="C:\Users\annap\path3837-5.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       sodipodi:nodetypes="ccccccccccccccccc" />
+  </g>
+</svg>

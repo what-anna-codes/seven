@@ -9,8 +9,8 @@ export const TaskWrapper = styled.div<{ $active: string }>`
   transition: all 0.6s;
   height: ${({ $active }) => ($active === "true" ? "auto" : 0)};
   @media screen and (min-width: 600px) {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    /* padding-left: 2rem; */
+    /* padding-right: 2rem; */
   }
 `;
 

@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const IconStyled = styled.button`
+export const IconStyled = styled.div`
   display: flex;
   &:hover {
     filter: saturate(150%);
