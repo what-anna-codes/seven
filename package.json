@@ -47,5 +47,10 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.5",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "fsevents@2.3.2": true,
+    "sharp@0.34.5": true,
+    "unrs-resolver@1.11.1": true
   }
 }

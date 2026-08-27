@@ -1,9 +1,13 @@
 query GetLifegoals ($userEmail: String!) {
   lifegoals(where: {googleUser: {email: $userEmail}}) {
     id
+    name
+    description
     colour
-    projects {
+    projects (orderBy: rank_ASC) {
+      title
       id
+      rank
     }
   }
 }

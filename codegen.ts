@@ -4,10 +4,10 @@ module.exports = {
     overwrite: true,
     schema: process.env.NEXT_PUBLIC_API,
     documents: [
-      'graphql/**/*.graphql',
+      'src/**/*.graphql',
     ],
     generates: {
-      'src/generated/': {
+      'src/__generated__/': {
         preset: 'client',
         config: {
           withHooks: true,
