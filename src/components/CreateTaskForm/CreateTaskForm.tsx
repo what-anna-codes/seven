@@ -54,6 +54,7 @@ export default function CreateTaskForm({day, index = 0}: {day: DateTime, index?:
               colour="#c9c8cf"
               completed={"false"}
               value={props.values.name} />
+              <button>create task</button>
           </CreateTaskFormStyled>
         )}
       </Formik>

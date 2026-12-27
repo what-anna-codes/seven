@@ -1,7 +1,8 @@
+"use client"
+
 import styled from "styled-components"
 
 export const StyledHeader = styled.header`
-  
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,7 +10,6 @@ export const StyledHeader = styled.header`
   gap: 1rem;
     width: 100%;
    padding: 5rem 3rem;
-
 `
 
 

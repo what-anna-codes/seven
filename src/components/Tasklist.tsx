@@ -41,7 +41,7 @@ export default function Tasklist({ day }: { day: DateTime }) {
 
   return (
     <div>
-      <div
+      {/* <div
         style={{
           display: "flex",
           letterSpacing: "0.1rem",
@@ -55,7 +55,7 @@ export default function Tasklist({ day }: { day: DateTime }) {
           .filter((t: DayTaskFragment) => t.points)
           .reduce((sum, task) => sum + (task.points || 0), 0)}{" "}
         / 30
-      </div>
+      </div> */}
       <DragDropProvider
         onDragEnd={({ operation }: { operation: any }) => {
           if (!operation?.source || !operation?.source?.id) {

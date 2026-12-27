@@ -142,12 +142,6 @@ const DropTitle = styled.div`
 
 export default function AreasPage() {
 
-  const { data: lifegoalsData } = useQuery(GetLifegoalsDocument, {
-    variables: {
-      userEmail: process.env.NEXT_PUBLIC_DEFAULT_EMAIL || ""
-    }
-  });
-
   const [createProject] = useMutation(CreateProjectDocument);
   const [createLifeGoal] = useMutation(CreateLifeGoalDocument);
   const [createTask] = useMutation(CreateTaskDocument);
@@ -155,7 +149,7 @@ export default function AreasPage() {
 
   return (
     <div style={{
-      width: '100vw', minHeight: '100vh', height: 'fit-content',
+      width: '80%', margin: 'auto', minHeight: '100vh', height: 'fit-content',
       display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-start"
     }}> <AreasPanel   />
       <StyledHeader>
@@ -165,6 +159,8 @@ export default function AreasPage() {
        <h1>czwartek, 27 sierpnia</h1>
       </StyledHeader>
       <StyledContainer>
+        bzium
+      {/* <StyledContainer>
         <Formik
           initialValues={{ taskName: "", projectName: "", existingProjectId: "", areaOfLife: "" }}
           onSubmit={async (values, actions) => {
@@ -291,7 +287,7 @@ export default function AreasPage() {
               </FormikFormStyled>
             );
           }}
-        </Formik>
+        </Formik> */}
       </StyledContainer>
       
     </div >

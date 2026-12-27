@@ -1,31 +1,67 @@
+"use client"
+
 import styled from "styled-components"
 
 export const StyledAreasPanel = styled.div`
-  height: 100%;
-  width: min(300px, 30vh);
-  
+  height: min-content;
+width: 100%;
+ gap: 10px;
+ padding: 30px 10px;
   display: flex;
   flex-direction: column;
    filter: saturate(120%) hue-rotate(10deg) brightness(110%);
-     
+    
   @media (min-width: 800px) and (orientation: landscape) {
     flex-direction: row;
-width: 100vw;
-height: auto;
-aspect: 7 / 1;
+ margin: 0;
+ justify-content: flex-start;
+height: fit-content;
+
+
   }
 `
 
 export const StyledArea = styled.div<{$hex: string}>`
-  background-color: ${({$hex}) => $hex};
- width: calc(100vw / 7);
-      height: auto;
+
+position: relative;
+border-radius: 1rem;
+height:  calc(100vh / 7 - 20px);
+display: flex;
+container-name: goalbox;
+container-type: inline-size;
+flex-grow: 0; 
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+z-index: 200;
+padding: 10px;
+width: 100%;
+border-color: ${({$hex}) => $hex};
+border-width: 5px;
+border-style: solid;
+opacity: 1;
+color: white;
+@media (min-width: 800px) and (orientation: landscape) {
+  border-radius: 50%;
+ width: 10cqw;
+      height: calc(100cqw / 7 - 20px);
+      height: 10cqw;
+     overflow: hidden;
+      //  border-radius: 1rem;
+padding: 10px;
   aspect-ratio: 1 / 1;
-  display: flex;
-   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
+  margin-bottom: 10rem;
+}
+  &:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.7;
+  background-color: ${({$hex}) => $hex};}
+}
 
 `
 

@@ -4,6 +4,7 @@ import { CreateAreaIcon } from "./CreateAreaIcon"
 import { CreateLifeGoalDocument, CreateTaskDocument, DeleteLifegoalDocument, GetLifegoalsDocument, GetLifegoalsQuery } from "@/generated/graphql"
 import { useMutation, useQuery } from "@apollo/client/react"
 import { Area } from "./Area"
+import { useEffect } from "react"
 
 
 export const AreasPanel = () => {
@@ -15,6 +16,9 @@ export const AreasPanel = () => {
     }
   }); 
   const areas = lifegoalsData?.lifegoals
+  useEffect(() => {
+    console.log('lifegoals', lifegoalsData)
+  })
   const [createLifeGoal] = useMutation(CreateLifeGoalDocument);
       const [createTask] = useMutation(CreateTaskDocument);
      const [deleteLifeGoal] = useMutation(DeleteLifegoalDocument)
@@ -31,8 +35,8 @@ const gridData = COLOURS_DATA.map(c => {
     return (
         <StyledAreasPanel>
 
-            {gridData.map(({hex, name, id }) => 
-                    <Area key={`new-area-${hex}`} hex={hex} id={id} name={name} />             
+            {gridData.map(({hex, name, id, colour, projects }) => 
+                    <Area colour={colour} key={`new-area-${hex}`} projects={projects} hex={hex} id={id} name={name} />             
             )}
         </StyledAreasPanel>
     )
